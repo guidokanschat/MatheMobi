@@ -508,10 +508,10 @@
     \begin{gather*}
       P(A \cap B) =P(A)\,P(B)
     \end{gather*}
-  \item \textbf{Vollständige} oder \textbf{gegenseitige} Unabhängigkeit bei mehreren Ereignissen $A_1,\ldots,A_k$: für jede Wahl von $k$ Ereignissen $A_{i_1},\ldots,A_{i_k}$ gilt:
-    $$
-    P(A_{i_1} \cap \ldots \cap A_{i_k}) = P(A_{i_1})\,P(A_{i_2})\ldots P(A_{i_k})
-    $$
+  \item \textbf{Gegenseitige} Unabhängigkeit der Ereignisse $A_1,\ldots,A_n$: für jede Wahl von $k\le n$ Ereignissen $A_{i_1},\ldots,A_{i_k}$ gilt:
+    \begin{gather*}
+      P(A_{i_1} \cap \ldots \cap A_{i_k}) = P(A_{i_1})\,P(A_{i_2})\ldots P(A_{i_k})
+    \end{gather*}
   \end{itemize}    
 \end{frame}
 
@@ -607,7 +607,7 @@
     \begin{gather*}
       (\dice1,\dice3,\dice5),(\dice1,\dice5,\dice3),\\
       (\dice3,\dice1,\dice5),(\dice3,\dice5,\dice1),\\
-      (\dice5,\dice3,\dice1),(\dice1,\dice1,\dice3)\phantom{,}
+      (\dice5,\dice3,\dice1),(\dice5,\dice1,\dice3)\phantom{,}
     \end{gather*}
   \end{itemize}
 \end{frame}
@@ -634,16 +634,18 @@
 \begin{frame}
   \frametitle{Variationen}
   \begin{itemize}
-  \item Auswahl von $k$ Objekten aus $n$
+  \item Auswahl von $k$ verschiedenen Objekten aus $n$
   \item Die Reihenfolge zählt
   \item Ihre Anzahl ist
     \begin{gather*}
       \binom{n}{k}k! = \frac{n!}{(n-k)!}
     \end{gather*}
-  \item Beispiel: Alle Ketten von zwei der DNA-Basen Adenin, Cytosin, Guanin und Thymin
-    \begin{gather*}
-      A-C 
-    \end{gather*}
+  \item Beispiel: 10 Sportler kämpfen um Gold, Silber und Bronze
+    \begin{itemize}
+    \item Es gibt nur drei Medaillen
+    \item Jede Medaille wird genau einmal vergeben
+    \item Die Anzahl ist $8\times 9\times 10 = 720$ 
+    \end{itemize}
   \end{itemize}
 
 \end{frame}
@@ -711,94 +713,185 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \subsection{Zufallsvariablen}
-\begin{itemize}
-\item Wir definieren jetzt die {\bf Wahrscheinlichkeit} $P_X$ der Zufallsvariablen $X$ 
-  \begin{eqnarray*}
-    &&P_X([a,b]) \equiv P(X \in [a,b]) ~~~\text{(stetige ZV)} \\ 
-    &&P_X(k) \equiv P(X=k) ~~~\text{(diskrete ZV)}
-  \end{eqnarray*}
-\item Die Wahrscheinlichkeit $P_X$ ist also eine Abbildung
-  $$
-  P_X : \mathbb{R} \text{ oder } \mathbb{N} \longrightarrow [0,1]
-  $$
-\end{itemize}
 
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\begin{frame}
-    \frametitle{Zufallsvariablen und Wahrscheinlichkeit}
-
-    \centerline{\includegraphics[width=.9\textwidth]{fig/prob09.png}}
-\end{frame}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\begin{frame}
-    \frametitle{Beispiel beim Münzspiel}
-
-
- \textbf{Ausgangssituation:}
-\begin{itemize}
-\item 3 Münzwürfe: $\Omega = {ZZZ, KZZ, ZKZ, ZZK, KKZ, KZK, ZKK, KKK}$
-\item Jedes Ergebnis hat Wahrscheinlichkeit $(1/2)^3 = 1/8$
-\end{itemize}
-\vspace{0.5cm}
-\textbf{Zufallsvariable} $X = $ "Anzahl der Zahlen"
-
-\end{frame}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\begin{frame}
-    \frametitle{Beispiel beim Münzspiel}
-
-\textbf{Schritt 1:} Welche Werte kann $X$ annehmen?
-\begin{itemize}
-\item $X$ kann 0, 1, 2 oder 3 sein
-\end{itemize}
-\vspace{0.5cm}
-\textbf{Schritt 2:} Für jeden Wert - welche Elementarereignisse führen dazu?
-
-\vspace{0.5em}
-\begin{tabular}{llll}
-$X = 0$ & $\text{nur } KKK$ &$\Rightarrow$ & $P_X(0) = P(X = 0) = 1/8$\\
-$X = 1$ & $KKZ, KZK, ZKK$ & $\Rightarrow$ & $P_X(1)=P(X = 1) = 3/8$\\
-$X = 2$ & $KZZ, ZKZ, ZZK$ &$\Rightarrow$ & $P_X(2)=P(X = 2) = 3/8$\\
-$X = 3$ & $\text{nur } ZZZ$ & $\Rightarrow$ & $P_X(3)=P(X = 3) = 1/8$
-\end{tabular}
-\end{frame}
-
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\begin{frame}
-    \frametitle{Diskrete Zufallsvariablen}
-
+\begin{frame}{Zufallsvariablen}
+  \begin{itemize}
+  \item Wir wollen mit Ergebnissen von Zufallsexperimenten rechnen,
+    wie wir mit Zahlen rechnen
+  \item Um Formeln hinschreiben zu können, brauchen wir Variablen!
+  \item Normalerweise beschreiben Variablen Zahlen, z.b. $x\in\R$
+  \item Hier brauchen wir noch die Ergebnisse des Experiments:
+    \begin{gather*}
+      X: \Omega \to \R
+    \end{gather*}
+  \item Zufallsvariablen schreiben wir gro\ss: $X,Y,Z$
+  \item Es können auch Teimengen von $\R$ sein
     \begin{itemize}
-        \item Zufallsvariable: $X$ ; mögliche Realisationen: $x_i$
-        \item Für diskrete Zufallsvariablen betrachten wir die {\bf Wahrscheinlichkeitsverteilung} 
-        $$
-        p_i = P(X = x_i)~~~~x_i = \text{abzählbare Realisationen}
-        $$
-        \item Es gilt
-        $$
-        \sum_i P(X=x_i) = 1
-        $$  
-        \item Die {\bf Verteilungsfunktion} ist hier:
-        $$
-        F_X(x) = P(X \le x) = \sum_{i: x_i \le x} P(X=x_i)
-        $$
+    \item Diskrete Zufallsvariablen: $\mathbb N, \mathbb Z$
     \end{itemize}
+  \end{itemize}
+\end{frame}
 
+\begin{frame}{Beispiel: ein Würfel}
+  \begin{gather*}
+    \Omega = \{\dice1,\dots,\dice6\}\qquad
+    X:\Omega\to\R\qquad
+    \only<1>{\begin{cases}
+        X(\dice1) &= 1\\
+        X(\dice2) &= 2\\
+        X(\dice3) &= 3\\
+        X(\dice4) &= 4\\
+        X(\dice5) &= 5\\
+        X(\dice6) &= 6\\
+      \end{cases}}
+    \only<2->{X(\textdice{i}) = i}
+  \end{gather*}
+  \pause
+  \begin{itemize}
+  \item $X$ wandelt ein Ergebnis $\dice3$ in eine Zahl 3 um.
+  \item Die Operation ist umkehrbar
+    \begin{gather*}
+      X^{-1}(i) = \textdice{i}
+    \end{gather*}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Beispiel: 2 Würfel}
+  \begin{gather*}
+    \Omega = \{\dice1,\dots,\dice6\}^2\qquad
+    X:\Omega\to\R\qquad
+    X(\textdice{i},\textdice{j}) = i+j
+  \end{gather*}
+  \begin{itemize}
+  \item Die Zufallsvariable ist die Augensumme
+  \item Ist die Abbildung umkehrbar?
+    \begin{align*}
+      X^{-1}(2) &= \only<3->{\{}(\dice1,\dice1)\only<3->{\}} \\
+      \visible<2->{X^{-1}(3) &= \{(\dice1,\dice2),(\dice2,\dice1)\}} \\
+      \visible<4->{X^{-1}(4) &= \{(\dice1,\dice3),(\dice2,\dice2),(\dice3,\dice1)\}} \\
+      \visible<5->{X^{-1}(5) &= \{(\dice1,\dice4),(\dice2,\dice3),(\dice3,\dice2),(\dice4,\dice1)\}} \\
+      \visible<5->{\vdots}
+    \end{align*}
+  \item<5-> Ja, aber $X^{-1}$ bildet in die Potenzmenge ab
+  \end{itemize}
+\end{frame}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{Zufallsvariable und $\sigma$-Algebra}
+  Wir können sogar weiter gehen:
+  \begin{itemize}
+  \item Sei $M$ eine Teilmenge von $\{2,\dots,12\}$
+  \item Dann ist $X^{-1}(M)$ eine Teilmenge von $\Omega$
+    \pause
+  \item Wenden wir das auf alle Teilmengen von $\{2,\dots,12\}$ an,
+    erhalten wir eine $\sigma$-Algebra auf $\Omega$.
+  \item Die Mengen $X^{-1}(2),X^{-1}(3),\dots,X^{-1}(12)$ sind ihre Atome
+  \end{itemize}
+\end{frame}
+
+\begin{onlyenv}<article> 
+  Diese $\sigma$-Algebra ist verschieden von der zuvor eingeführten: dort gab es die Atome
+  \begin{gather*}
+    \left\{
+      \begin{pmatrix}
+        \dice1,\dice3
+      \end{pmatrix},
+      \begin{pmatrix}
+        \dice3,\dice1
+      \end{pmatrix}
+    \right\}
+    \text{ und }
+    \left\{
+      \begin{pmatrix}
+        \dice2,\dice2
+      \end{pmatrix}
+    \right\},
+  \end{gather*}
+  die in unserer neuen $\sigma$-Algebra zu einem Atom $X^{-1}(4)$
+  zusammengefasst sind.
+\end{onlyenv}
+
+\begin{frame}{Wahrscheinlichkeit von Zufallsvariablen}
+  \begin{itemize}
+  \item Damit können wir die Wahrscheinlichkeit definieren, dass
+    $X \in M$ ist, wobei $M$ eine Teilmenge des
+    Wertebereichs von $X$:
+    \begin{gather*}
+      P(X\in M) \equiv P\bigl(X^{-1}(M)\bigr)
+    \end{gather*}
+  \item $X^{-1}(M)$ ist in der $\sigma$-Algebra auf $\Omega$ und bereits definiert
+  \item Alternative Schreibweise:
+    \begin{gather*}
+      P_X(M) \equiv P(X\in M),\qquad P_X([a,b]) \equiv P(X\in[a,b])
+    \end{gather*}
+  \item Für einzelne Werte
+    \begin{gather*}
+      P_X(x) \equiv P(X=x) \equiv  P\bigl(X^{-1}(x)\bigr)
+    \end{gather*}
+  \end{itemize}
+\end{frame}
+
+
+\begin{frame}
+  Für unser Beispiel mit 2 Würfeln berechnen wir durch Abzählen
+  \begin{xalignat*}2
+    P(X=2) &= \tfrac1{36} & P(X=12) &= \tfrac1{36}\\
+    P(X=3) &= \tfrac2{36} & P(X=11) &= \tfrac2{36}\\
+    P(X=4) &= \tfrac3{36} & P(X=10) &= \tfrac3{36}\\
+    P(X=5) &= \tfrac4{36} & P(X=9) &= \tfrac4{36}\\
+    P(X=6) &= \tfrac5{36} & P(X=8) &= \tfrac5{36}\\
+    P(X=7) &= \tfrac6{36}
+  \end{xalignat*}
+  Zum Beispiel
+  \begin{gather*}
+    X^{-1}(6) = \left\{
+      \begin{pmatrix}
+        \dice1\\\dice5
+      \end{pmatrix},
+      \begin{pmatrix}
+        \dice2\\\dice4
+      \end{pmatrix},
+      \begin{pmatrix}
+        \dice3\\\dice3
+      \end{pmatrix},
+      \begin{pmatrix}
+        \dice4\\\dice2
+      \end{pmatrix},
+      \begin{pmatrix}
+        \dice5\\\dice1
+      \end{pmatrix}
+    \right\}
+  \end{gather*}
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}
-    \frametitle{Diskrete Zufallsvariablen}
+  \frametitle{Diskrete Zufallsvariablen}
+  \begin{itemize}
+  \item \textbf{Diskrete} Zufallsvariable: $X$ mit Werten $x_1,x_2,\dots$
+    \begin{gather*}
+      X(\Omega) = \bigl\{x_i\;\big|\; \exists \omega\in \Omega: X(\omega) = x_i
+      \bigr\}
+    \end{gather*}
+  \item Es können endlich viele oder abzählbar viele Werte sein
+  \item Für diskrete Zufallsvariablen definieren wir die {\bf Wahrscheinlichkeitsverteilung}
+    \begin{gather*}
+      P_X(x_i) \equiv P(X=x_i) \equiv P\bigl(X^{-1}(x_i)\bigr)
+    \end{gather*}
+  \item Es gilt
+    \begin{gather*}
+      \sum_i P(X=x_i) = 1
+    \end{gather*}
+  \end{itemize}
+\end{frame}
 
-    
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+    \frametitle<presentation>{Beispiel: zwei Würfel}
     \begin{center}
-        \includegraphics[width=.9\textwidth]{fig/prob04.png}
+        \includegraphics[width=.9\textwidth]{fig/distribution-2dice}
     \end{center}
-    
-
 \end{frame}
 
 
@@ -806,248 +899,394 @@ $X = 3$ & $\text{nur } ZZZ$ & $\Rightarrow$ & $P_X(3)=P(X = 3) = 1/8$
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}
-    \frametitle{Stetige Zufallsvariablen}
-
+  \frametitle{Stetige Zufallsvariablen}
+  
+  \begin{itemize}
+  \item Bei stetigen Zufallsvariablen (Konzentration, pH) gilt i.d.R.
+    \begin{gather*}
+      P(X = x) = 0
+    \end{gather*}
     \begin{itemize}
-        \item Bei stetigen Zufallsvariablen ("Körpergröße; Regenmenge in einem Jahr; ...") gilt
-        $
-        P(X = x) =0
-        $
-        \item Anders ausgedrückt: Die Wahrscheinlichkeit, eine Person zu finden, die {\bf GENAU} 1,6 Meter groß ist ist Null \dots
-        \item Wir betrachten stattdessen  die {\bf Wahrscheinlichkeitsdichte} $f(x): \mathbb{R} \to \mathbb{R}$ mit folgenden Eigenschaften:
+    \item Anders ausgedrückt: eine Lösung mit dem exakten pH 7,23 zu
+      messen hat Wahrscheinlichkeit null
     \end{itemize}
-        \begin{enumerate}
-            \item $P_X([a,b]) = P(X\in [a,b])= \int_{a}^{b} f(x)\,dx$ 
-            \item $\int_{-\infty}^{\infty} f(x)\,dx = 1$
-            \item $F_X(a) = P(X \le a) = \int_{-\infty}^{a} f(x)\,dx$
-        \end{enumerate}
-    
-
+  \item Die Wahrscheinlichkeit $P(a\le x\le b)$ ist hingegen sinnvoll
+  \item Wir benutzen  die {\bf Wahrscheinlichkeitsdichte} $f(x): \mathbb{R} \to \mathbb{R}$:
+    \begin{gather*}
+      P_X([a,b]) = P(X\in [a,b])= \int_{a}^{b} f(x)\,dx
+    \end{gather*}
+  \item Es gilt
+    \begin{gather*}
+      \int_{-\infty}^{\infty} f(x)\,dx = 1
+    \end{gather*}
+  \end{itemize}
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\begin{frame}
-    \frametitle{Stetige Zufallsvariablen}
+\begin{frame}{Verteilungsfunktion}
+  \begin{itemize}
+  \item 
+    Ich habe bewusst darauf verzichtet, die Verteilungsfunktion
+    \begin{gather*}
+      F_X(x) = P(X\le x)
+    \end{gather*}
+    einzuführen und wir werden sie auch in diesem Semester nicht benutzen.
 
-    
-    \begin{center}
-        \includegraphics[width=.9\textwidth]{fig/prob05.png}
-    \end{center}
-    
-
+  \item Da sie eventuell in weiteren Kursen benutzt wird, gebe ich hier an,
+    wie man sie berechnet:
+    \begin{itemize}
+    \item Diskrete Zufallsvariablen:
+      \begin{gather*}
+        F_X(x_i) = \sum_{x_j\le x_i} P_X(x_j)
+      \end{gather*}
+    \item Stetige Zufallsvariablen
+      \begin{gather*}
+        F_X(x) = P(X \le x) = \int_{-\infty}^{x} f(t)\,dt
+      \end{gather*}
+    \end{itemize}
+  \end{itemize}
 \end{frame}
 
 
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{Realisierung von Zufallsvariablen}
+  \begin{itemize}
+  \item Gegeben ein Ergebnisraum $\Omega$ und eine Zufallsvariable $X$.
+  \item $\omega\in\Omega$ das Ergebnis eines Zufallsexperiments
+  \item Dann hei\ss{}t $x=X(\omega)$ \textbf{Realisierung} von $X$
+  \end{itemize}
+
+  \vspace{3ex}
+  
+  Beispiel: Die Augensumme, die sich beim einmaligen Wurf zweier
+  Würfel ergibt, ist eine Realisierung der Zufallsvariablen
+  Augensumme.
+
+\end{frame}  
+
+\begin{frame}
+  \frametitle{Das Gesetz der gro\ss{}en Zahlen}
+  \begin{itemize}
+  \item Wir wiederholen das Zufallsexperiment $n$ mal
+  \item Sei $N_n(x_i)$ die Anzahl der Realisierungen mit $X(\omega)=x_i$
+  \item Dann ist die relative Häufigkeit von $x_i$
+    \begin{gather*}
+      H_n(x_i) = \frac{N_n(x_i)}{n}
+    \end{gather*}
+  \item Es gilt
+    \begin{gather*}
+      \lim_{n\to\infty} H_n(x_i) = P(X=x_i)
+    \end{gather*}
+  \end{itemize}
+\end{frame}
+
+
+\begin{frame}
+  \frametitle<presentation>{Gedankenexperiment}
+  \begin{itemize}
+  \item Sie würfeln $n$ mal mit zwei Würfeln, erhalten in jedem Wurf
+    $k$ eine Augensumme $s_k$
+  \item Wir definieren den Mittelwert
+    \begin{gather*}
+      m_n = \frac1n \sum_{k=1}^n s_k
+    \end{gather*}
+    und seinen Grenzwert $m = \lim_{k\to\infty} m_k$
+  \end{itemize}
+  \begin{onlyenv}<2>
+    \begin{Denkpause}
+    Was erwarten Sie für diesen Mittelwert?      
+    \end{Denkpause}
+  \end{onlyenv}
+
+  
+  \begin{itemize}
+  \item<3-> Wir sortieren die Summe um und erhalten
+    \begin{gather*}
+      m_n = \frac1n \sum_{i} x_i N_n(x_i)
+      = \sum_i x_i H_n(x_i)
+    \end{gather*}
+  \item<4-> Mit dem Gesetz der gro\ss{}en Zahlen erhalten wir
+    \begin{gather*}
+      m = \sum_i x_i P(X=x_i)
+    \end{gather*}
+  \end{itemize}
+\end{frame}
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}
     \frametitle{Erwartungswert}
 
-    Beispiel: Spiel mit gezinkter Münze:
     \begin{itemize}
-        \item Zufallsvariable: $X$ = Gewinn bei einem Spiel: $x \in \{-1,+2\}$
-        \item Kopf : $P(Kopf) = p$, Gewinn = +2 Euros
-        \item Zahl : $P(Zahl) = 1-p$, Verlust  = -1 Euros
-        \item Ab wann lohnt sich das Spiel?
-        \item Erwartungswert: 
-        \begin{eqnarray*}
-        E(X) &=& (-1)\cdot P(X=-1) + (+2)\cdot P(X=+2)\\
-        &=&  (-1)\cdot (1-p) + (+2)\cdot p = 3p-1
-        \end{eqnarray*}
-        \item Auf lange Sicht lohnt sich das Spiel, wenn $p>1/3$!
+    \item Der Ewartungswert beschreibt den
+      durschnittlichen Wert einer Zufallsvariablen.
+    \item Erwartungswert bei diskreten Variablen:
+      \begin{gather*}
+        \mu \equiv \Expect(X) = \sum_{i} x_i\,P(X=x_i)
+      \end{gather*}
+        mit den möglichen Werten $x_i$ der Zufallsvariablen.
+      \item Erwartungswert bei stetigen Variablen:
+        \begin{gather*}
+          \mu \equiv \Expect(X) = \int_{-\infty}^{+\infty} x\,f(x)\,dx
+        \end{gather*}
+        mit der Dichtefunktion $f(x)$ der Zufallsvariablen.
     \end{itemize}
-    
-
-\end{frame}
-
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\begin{frame}
-    \frametitle{Erwartungswert}
-
-    \begin{itemize}
-        \item Der Ewartungswert beschreibt den {\bf theoretischen durschnittlichen Wert} einer Zufallsvariablen.
-           \item {\bf Erwartungswert bei diskreten Variablen:}:
-        $$
-        \mu \equiv E(X) = \sum_{i} x_i\,P(X=x_i)
-        $$
-        mit $x_i$ = mögliche Realisationen der Zufallsvariablen.
-        \item {\bf Erwartungswert bei stetigen Variablen:}
-        $$
-        \mu \equiv E(X) = \int_{-\infty}^{+\infty} x\,f(x)\,dx
-        $$
-        mit $f(x)$ = Dichtefunktion der Zufallsvariablen.
- 
-    \end{itemize}
-    
-
-\end{frame}
-
-
-
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\begin{frame}
-    \frametitle{Varianz}
-
-    \begin{itemize}
-        \item Der Erwartungswert liefert den durschnittlichen Wert der Zufallsvariablen bei unendlich vielen Realisationen
-        \item Aber wie stark streuen die Realisationen um den Erwartungswert?
-        \item Diese Antwort liefert die {\bf Varianz}, die den Erwartungswert der quadratischen Abweichungen vom Erwartungswert gibt:
-        $$
-        \sigma^2 \equiv Var(X) = E((x-\mu)^2)
-        $$
-        \item Diskrete Zufallsvariable:
-        $$
-        Var(X) = \sum_i (x_i-\mu)^2\,P(X=x_i)
-        $$
-        \item Stetige Zufallsvariable:
-        $$
-        Var(X) = \int_{-\infty}^{+\infty} (x-\mu)^2\,f(x)\,dx
-        $$
-    \end{itemize}
-
-\end{frame}
-
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\begin{frame}
-    \frametitle{Eigenschaften der Varianz}
-
-    \begin{itemize}
-        \item Es gilt:
-        $$
-        Var(X) = E(X^2) - \mu^2
-        $$
-        \item Invarianz bei Verschiebungen:
-        $$
-        Var(a+b\,X) = b^2\,Var(X)~~~~~a,b\in \mathbb{R}
-        $$
-        \item Sind $X_i$ paarweise {\bf unkorreliert} (d.h.\ es gilt $E(X_iX_j)= E(X_i)E(X_j)~~\forall i,j$), dann:
-        $$
-        Var(\sum_i X_i) = \sum_i Var(X_i)
-        $$
-    \end{itemize}
-
-\end{frame}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\begin{frame}
-    \frametitle{Unabhängigkeit von Zufallsvariablen}
-\label{independent}
-
-    {\bf Definition von identisch verteilten Zufallsvariablen:}\\
-
-    \begin{itemize}
-        \item 10 Personen Würfeln nacheinander; $X_i$ = gewürfelte Zahl der $i$-ten Person
-        \item Es gilt $P(X_i=x) = P(X_j=x)$
-        \item Die Zufallsvariablen $X_i$ und $X_j$ sind {\bf identisch verteilt}
-        \item Daher auch $F_{X_i}(x) = F_{X_j}(x)$: die Verteilungsfunktionen sind identisch.
-    \end{itemize}
-    
-
-\end{frame}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\begin{frame}
-    \frametitle{Unabhängigkeit von Zufallsvariablen}
-
-    {\bf Definition der Unabhängigkeit:}\\
-
-    \begin{itemize}
-    \item zwei Zufallsvariablen $X$ und $Y$ sind {\bf unabhängig voneinander}, wenn
-        $$
-        P(X \le x | Y \le y) = P(X\le x) 
-        $$
-        oder
-        $$
-        P(X \le x \cap  Y \le y) = P(X \le x)\cdot P(Y \le y)
-        $$
-        \item Schreibweise: wir schreiben $P(X \le x , Y \le y)$ für $P(X \le x \cap  Y \le y)$
-
-        \item $X$ hat keinen Einfluss auf $Y$: beide Variablen sind {\bf unabhängig}
-    \end{itemize}
- 
-    
-
 \end{frame}
 
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}
-    \frametitle{Verallgemeinerung auf $n$ Zufallsvariablen}
-
-    {\bf Definition:}\\
-    Gegeben seien $n$ Zufallsvariablen $X_i$; falls gilt
-    \begin{itemize}
-        \item $F_{X_i}(x) = F_{X_j}(x)$
-        \item $\forall~i_{1},i_{2},\ldots i_{k}:$ 
-        $$
-        P(X_{i_1}=x_{i_1},\ldots,X_{i_k}=x_{i_k}) = P(X_{i_1}=x_{i_1})\cdot \ldots \cdot P(X_{i_k}=x_{i_k})
-        $$
-    \end{itemize}
-    dann heißen die Variablen {\bf identisch verteilt und unabhängig} {\em ("independent, identically distributed" = i.i.d.)}
-\begin{itemize}
-    \item Beispiel: Replikate bei einer Versuchreihe (z.B.\ Gewicht von 10 Mäusen nach knock-out des Gens {\em ApoE}) werden meistens als i.i.d.\ betrachtet: kein Einfluss aufeinander und identische Verteilung
-\end{itemize}
-    
+  \frametitle{Beispiel: Spiel mit gezinkter Münze}
+  
+  \begin{itemize}
+  \item Kopf : $P(Kopf) = p$, Gewinn = 1 Euro
+  \item Zahl : $P(Zahl) = 1-p$, Verlust  = -2 Euros
+    \begin{onlyenv}<2>
+      \begin{Denkpause}
+        Ab wann lohnt sich das Spiel?
+      \end{Denkpause}
+    \end{onlyenv}
+  \item<3-> Zufallsvariable: $X$ = Gewinn bei einem Spiel: $x \in \{1,-2\}$
+  \item<3-> Erwartungswert: 
+    \begin{align*}
+      \Expect(X) &= (-2)\times P(X=-2) + 1\times P(X=1)\\
+                   &= (-2)\times(1-p) + p\\
+                   &= 3p-2
+    \end{align*}
+  \item<4-> Auf lange Sicht lohnt sich das Spiel, wenn $p>2/3$!
+  \end{itemize}
 \end{frame}
 
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\begin{frame}
-    \frametitle{Abschlussfragen}
-
-    \begin{enumerate}
-        \item Ein Würfel wird zweimal geworfen. Sei $X$ die Zufallsvariable "Summe der beiden Würfe". Bestimmen Sie $P(X = 7)$.
-        \item Bei einem fairen Würfel (Werte 1,2,3,4,5,6 mit jeweils Wahrscheinlichkeit $1/6$): Berechnen Sie Erwartungswert $E(X)$ und Varianz $Var(X)$.
-        \item Wie könnte die Spielregel auf Folie \ref{independent} verändert werden, sodass die Variablen nicht mehr unabhängig voneinander sind?
-        \item Gegeben sei das Münzwurf-Beispiel aus der Vorlesung (3 Münzwürfe, $X$ = Anzahl der Zahlen). Berechnen Sie die Verteilungsfunktion $F_X(2)$.
-    \end{enumerate}
-    
-\end{frame}
-\subsection{Verteilungen}
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\begin{frame}
-    \frametitle{Diskrete Verteilungen: 1. Bernouilli-Verteilung}
-
-    \begin{itemize}
-        \item Ein {\bf Bernouilli-Versuch} ist ein Versuch mit 2 möglichen Ausgängen (z.B.\ Münzwurf); diese Ausgänge können wir mit 0 und 1 darstellen
-        $$
-        P(X = 1) = \theta~~~~P(X = 0) = 1-\theta
-        $$
-        \item Es gilt
-        $$
-        E(X) = \theta ~~~~Var(X) =  \theta\,(1-\theta)
-        $$
-    \end{itemize}
-\end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}
-    \frametitle{Diskrete Verteilungen: 2. Binomial-Verteilung}
-
+  \frametitle{Varianz}
+  
+  \begin{itemize}
+  \item Der Erwartungswert liefert den durschnittlichen Wert der Zufallsvariablen bei unendlich vielen Realisierungen
+  \item Wie stark streuen die Realisierungen?
+  \item Diese Antwort liefert die {\bf Varianz}:
+    \begin{gather*}
+      \sigma^2 \equiv \Var(X) = \Expect\bigl((X-\mu)^2\bigr)
+    \end{gather*}
     \begin{itemize}
-        \item Die Binomial-Verteilung beschreibt die Anzahl $k$ von positiven Ereignissen in einer Reihe von $n$ Bernouilli-Versuchen
-        \item z.B.\ Anzahl von Zahl bei 10 Münzwürfen, \ldots
-        \item Wahrscheinlichkeitsverteilung:
-        $$
-        P(X = k) = \binom{n}{k} \theta^k (1-\theta)^{n-k}
-        $$
-        \item Es gilt:
-        $$
-        E(X) = n\,\theta ~~~~Var(X) =  n\,\theta\,(1-\theta)
-        $$
+    \item Erwartungswert der quadratischen Abweichungen vom Erwartungswert
     \end{itemize}
+  \item Diskrete Zufallsvariable:
+    $$
+    \Var(X) = \sum_i (x_i-\mu)^2\,P(X=x_i)
+    $$
+  \item Stetige Zufallsvariable:
+    $$
+    \Var(X) = \int_{-\infty}^{+\infty} (x-\mu)^2\,f(x)\,dx
+    $$
+  \end{itemize}
+\end{frame}
 
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+  \frametitle{Eigenschaften der Varianz}
+  
+  \begin{itemize}
+  \item Es gilt:
+    $$
+    \Var(X) = \Expect(X^2) - \mu^2
+    +2\mu \underbrace{\bigl(\Expect(x-\mu)\bigr)}_{=0}
+    $$
+  \item Verschiebungen, $a,b\in \R$:
+    \begin{align*}
+      \Expect(a+bX) &= a+b\Expect(X)\\
+      \Var(a+bX) &= b^2\,Var(X)
+    \end{align*}
+  % \item Sind $X_i$ paarweise {\bf unkorreliert} (d.h.\ es gilt $E(X_iX_j)= E(X_i)E(X_j)~~\forall i,j$), dann:
+  %   $$
+  %   Var(\sum_i X_i) = \sum_i Var(X_i)
+  %   $$
+  \end{itemize}
+  
+\end{frame}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+  Wenn wir ein Zufallsexperiment oft wiederholen, um das Gesetz der
+  gro\ss{}en Zahlen zu benutzen, müssen wir zwei Dinge beachten:
+
+  \begin{enumerate}
+  \item Jede \glqq{}Wiederholung\grqq{} ist eine Realisierung einer
+    Zufallsvariablen.
+    \begin{itemize}
+    \item Formal müssen wir daher verschiedene Zufallsvariablen
+      $X_1,X_2,\dots$ annehmen
+    \item Es dürfen sich aber die Wahrscheinlichkeiten der Werte nicht ändern
+    \item[$\Rightarrow$] identisch verteilte Zufallsvariablen
+    \end{itemize}
+  \item Das Ergebnis eines Experiments beeinflusst nicht das nächste
+  \item [$\Rightarrow$] unabhängige Zufallsvariablen
+  \end{enumerate}
+
+  \pause
+  \begin{block}{i.i.d.}
+    Das Gesetz der gro\ss{}en Zahlen gilt, wenn die Messwerte
+    unabhängig und identisch verteilt sind, auf Englisch
+    \begin{center}
+      \bf  independent, identically distributed.
+    \end{center}
+  \end{block}
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}
-    \frametitle{Diskrete Verteilungen: 2. Binomial-Verteilung}
+  \frametitle{Identisch verteilte Zufallsvariablen}
+  \label{independent}
+  
+  \begin{block}{Definition}
+    Zwei Zufallsvariablen $X$ und $Y$ hei\ss{}en \textbf{identisch
+      verteilt}, wenn
+    \begin{itemize}
+    \item Diskrete Zufallsvariablen:
+      \begin{gather*}
+        P(X=x_i) = P(Y=x_i) \qquad \forall x_i
+      \end{gather*}
+    \item Stetige Zufallsvariablen
+      \begin{gather*}
+        P(X\in A) = P(Y\in A)
+      \end{gather*}
+      für alle Intervalle $A$
+    \end{itemize}
+  \end{block}
+\end{frame}
 
+\begin{frame}
+  \frametitle<presentation>{Beispiele}
+  \begin{itemize}
+  \item Wurf mit identischen Würfeln
+    \begin{itemize}
+    \item offensichtlich ist die Wahrscheinlichkeit aller Zahlen 1/6
+    \end{itemize}
+  \item Ein Würfel ist gezinkt mit $P(6)=1/2$
+    \begin{itemize}
+    \item Bei vielen Exerimenten wird die 6 häufiger fallen als 1/6
+    \end{itemize}
+  \item Um Zeit zu sparen, führen Sie ein Experiment an zwei
+    Standorten gleichzeitig durch
+    \begin{itemize}
+    \item Sie benutzen zwei Messgeräte mit unterschiedlicher Verteilung
+    \end{itemize}
+  \end{itemize}
+\end{frame}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+  \frametitle{Unabhängigkeit von Zufallsvariablen}
+  
+  \begin{block}{Definition}
+    Zwei diskrete Zufallsvariablen $X$ und $Y$ heißen unabhängig, wenn
+    für alle möglichen Werte $x$ und $y$ die Ereignisse
+    \begin{gather*}
+      \{X=x\}\text{ und } \{{Y=y}\}
+    \end{gather*}
+    unabhängig sind, also wenn
+    \begin{gather*}
+      P(\{X=x\}\cap\{Y=y\}) = P(X=x)\cdot P(Y=y) 
+    \end{gather*}
+  \end{block}    
+\end{frame}
+
+\begin{frame}
+
+  \begin{block}{Erwartungswert und Varianz bei Unabhängigkeit}
+    Sind $X$ und $Y$ unabhängige Zufallsvariablen, so gilt
+    \begin{align*}
+      \Expect(XY) &= \Expect(X)\Expect(Y)\\
+      \Var(X+Y) &= \Var(X) + \Var(Y)
+    \end{align*}
+  \end{block}
+\end{frame}
+
+\begin{Abschluss}
+\item Wie hängen Wahrscheinlichkeit und Unabhängigkeit von
+  Zufallsvariablen mit entscprechenden Begriffen für Teilmengen
+  zusammen?
+\item Ein Würfel wird zweimal geworfen. Sei $X$ die Zufallsvariable \glqq{}Augensumme\grqq{}. Bestimmen Sie $P(X = 7)$.
+\item Berechnen Sie Erwartungswert $\Expect(X)$ und Varianz $\Var(X)$
+  für einen Wurf mit einem fairen Würfel.
+\item Formulieren Sie Unabhängigkeit stetiger Zufallsvariablen
+\end{Abschluss}
+
+
+  
+\subsection{Wahrscheinlichkeitsverteilungen}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{frame}{Anwendung von Wahrscheinlichkeitsverteilungen}
+  \begin{itemize}
+  \item Fertige Formeln für Standardfälle
+  \item Hergeleitet aus allgemeinen Prinzipien
+  \item Parametrisiert zur Anpassung an konkrete Aufgaben
+  \end{itemize}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Bernoulli-Verteilung}
+  
+  \begin{itemize}
+  \item Ein {\bf Bernoulli-Versuch} ist ein Versuch mit 2 möglichen Ausgängen
+  \item Erfolg: $x=1$, Misserfolg: $x=0$
+  \item Parameter der Verteilung: $p \in (0,1)$
+    \begin{gather*}
+      P(X = 1) = p \qquad P(X = 0) = 1-p      
+    \end{gather*}
+  \item Es gilt
+    \begin{gather*}
+      \Expect(X) = p \qquad \Var(X) =  p (1-p)      
+    \end{gather*}
+      \end{itemize}
+\end{frame}
+
+\begin{frame}
+  \frametitle<presentation>{Beispiele}
+  \begin{enumerate}
+  \item Münzwurf: $p = 1/2$, gleiche Wahrscheinlichkeit für
+    Erfolg (Kopf) und Misserfolg (Zahl).
+    \begin{itemize}
+    \item Erwartungswert: 1/2
+    \end{itemize}
+  \item \glqq{}Eine 6 Würfeln\grqq{}
+    \begin{itemize}
+    \item $p = 1/6$ ist auch Erwartungswert
+    \end{itemize}
+  \item PCR-Test positiv
+  \item pH$>7$
+  \end{enumerate}
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+  \frametitle{Binomial-Verteilung}
+  
+  \begin{itemize}
+  \item Die Binomial-Verteilung beschreibt die Anzahl $k$ von
+    positiven Ergebnissen in einer Reihe von $n$ Bernoulli-Versuchen
+  \item Parameter der Verteilung: $p$ und $n$
+  \item Wahrscheinlichkeitsverteilung:
+    \begin{gather*}
+      P(X = k) = \binom{n}{k} p^k (1-p)^{n-k}      
+    \end{gather*}
+  \item Es gilt:
+    \begin{gather*}
+      \Expect(X) = np \qquad \Var(X) =  np(1-p)      
+    \end{gather*}
+  \end{itemize}
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+    \frametitle<presentation>{Binomial-Verteilung: graphisch}
 
     Binomial-Verteilungen mit $n=20$:
     \begin{center}
@@ -1058,16 +1297,29 @@ $X = 3$ & $\text{nur } ZZZ$ & $\Rightarrow$ & $P_X(3)=P(X = 3) = 1/8$
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}
-    \frametitle{2. Diskrete Verteilungen: Binomial-Verteilung}
-
+  \frametitle<presentation>{Binomialverteilung -- Beispiele}
+  
+  \begin{enumerate}
+  \item Die Wahrscheinlichkeit, in 5 Münzwürfen $k$-mal Kopf zu
+    bekommen ist
+    \begin{gather*}
+      P(X=k) = \binom{10}{k}2^{-n}
+      \quad
+      \begin{array}[c]{r|ccccccc}
+        k & 0 & 1 & 2 & 3 & 4 & 5\\
+        P(X=k) & \tfrac1{32} & \tfrac5{32} & \tfrac{10}{32} & \tfrac{10}{32} & \tfrac5{32} & \tfrac1{32}
+      \end{array}
+    \end{gather*}
+  \item Polymerase hat eine Fehlerrate von 0.1\%; was ist die
+    Wahrscheinlichkeit, dass eine Sequenz der Länge 1000 3 Fehler
+    enthält?
     \begin{itemize}
-        \item Beispiel: Polymerase hat eine Fehlerrate von 0.1\%; was ist die Wahrsheinlichkeit, dass eine Sequenz der Länge 1000 3 Fehler enthält?
-        \item Wir definieren $X$ als "Anzahl der Fehler in der Sequenz der Länge 1000"
-        $$
-        P(X=3) = \binom{1000}{3}\,(0.001)^3\,(0.999)^{997} = 0.0612 \sim 6\%
-        $$
+    \item Wir definieren $X$ als Anzahl der Fehler in der Sequenz der Länge 1000
+      $$
+      P(X=3) = \binom{1000}{3}\,(0.001)^3\,(0.999)^{997} = 0.0612 \sim 6\%
+      $$
     \end{itemize}
-
+  \end{enumerate}
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -1086,30 +1338,28 @@ $X = 3$ & $\text{nur } ZZZ$ & $\Rightarrow$ & $P_X(3)=P(X = 3) = 1/8$
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}
-    \frametitle{Diskrete Verteilungen: 3. Poisson-Verteilung}
+    \frametitle{Poisson-Verteilung}
 
-\begin{itemize}
-    \item Die Poisson-Verteilung beschreibt die Anzahl $k$ von erwarteten Ereignissen, wenn die {\bf Rate} $\lambda$ pro Messeinheit bekannt ist
-    \item Zufallvariable $X$: Anzahl der beobachteten Ereignisse
-    $$
-    P(X = k) = \frac{\lambda^k}{k!}\,e^{-\lambda}
-    $$
+    \begin{itemize}
+    \item Die Poisson-Verteilung beschreibt die Anzahl $k$ von erwarteten Ereignissen
+    \item Annahme: unabhängige Ereignisse mit fester Rate $\lambda$
+      pro Ma\ss{}einheit
+      \begin{gather*}
+        P(X = k) = \frac{\lambda^k}{k!}\,e^{-\lambda}
+      \end{gather*}
     \item Es gilt:
-    $$
-    E(X ) = \lambda ~~~~Var(X) = \lambda
-    $$
-    
+      \begin{gather*}
+       \Expect(X ) = \lambda\qquad \Var(X) = \lambda
+      \end{gather*}
 \end{itemize}
-
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}
-    \frametitle{Diskrete Verteilungen: 3. Poisson-Verteilung}
-
+    \frametitle<presentation>{Poisson-Verteilung -- Beispiele}
 \begin{itemize}
 \item Beispiel: Es gehen im Durschnitt $\lambda=10$ Anrufen pro Stunde in der Notfallzentrale ein; es wird ein Bonus bezahlt, falls in einer Schicht von 8 Stunden mehr als 100 Anrufen beantwortet werden. Was ist die Wahrscheinlichkeit, dass ein Bonus bezahlt wird?
-\item Zufallvariable $X$ = Anzahl der Anrufe in 8 Stunden (Messeinheit = 1 Schicht = 8 Stunden)
+\item Zufallvariable $X$ = Anzahl der Anrufe in 8 Stunden (Ma\ss{}einheit = 1 Schicht = 8 Stunden)
 \item Rate der Anrufe pro Schicht: $\lambda = 8*10 = 80$
 \begin{eqnarray*}
 P(X > 100) &=& 1- P(X \le 100) \\
@@ -1121,27 +1371,48 @@ P(X > 100) &=& 1- P(X \le 100) \\
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}
-    \frametitle{Stetige Verteilungen: 1.\ Exponential-Verteilung}
-
-    \begin{itemize}
-        \item Die Exponential-Verteilung beschreibt {\bf Wartezeiten}
-        \item Zufallsvariable $X$ = Wartezeit, bis ein Ereignis vorkommt, wenn die Rate pro Einheit $\lambda$ ist
-        \item Wahrscheinlichkeitsdichte:
-        $$
-f(x) = \lambda\,e^{-\lambda x} ~~~(x \ge 0)~~~~f(x) = 0 ~~~(x<0)
-        $$
-        \item Es gilt
-        $$
-        E(X) = \frac{1}{\lambda}~~~~Var(X) = \frac{1}{\lambda^2}
-        $$
-    \end{itemize}
-    
-
+    \frametitle<presentation>{Poisson-Verteilung -- Beispiele}
+\begin{itemize}
+\item Beispiel: Vorhersage der Anzahl $k$ von Defekten in DNA-Molekülen
+\item Durchnittlich 2 Defekte pro DNA-Molekül
+\item $X$ = Anzahl der Defekte pro Molekül
+\item Parameter $\lambda = 2$
+\end{itemize}
+\begin{gather*}
+  \begin{array}{r|ccccc}
+    k=&0&1&2&3&4\\
+    P(X=k)&13.5\%&27.1\%&27.1\%&18\%&9\%
+  \end{array}
+\end{gather*}
 \end{frame}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}
-    \frametitle{Stetige Verteilungen: 1.\ Exponential-Verteilung}
+    \frametitle{Exponential-Verteilung}
+
+    \begin{itemize}
+    \item Stetige Verteilung
+    \item Die Exponential-Verteilung beschreibt {\bf Wartezeiten}
+    \item Zufallsvariable $X$ = Wartezeit, bis ein Ereignis vorkommt
+    \item Parameter: Rate pro Einheit $\lambda$
+    \item Wahrscheinlichkeitsdichte:
+      \begin{gather*}
+        f(x) = 
+        \begin{cases}
+          \lambda e^{-\lambda x} & x>0\\
+          0 & x<0
+        \end{cases}
+      \end{gather*}
+    \item Es gilt
+    \end{itemize}
+    \begin{gather*}
+      \Expect(X) = \frac{1}{\lambda}\qquad \Var(X) = \frac{1}{\lambda^2}
+    \end{gather*}
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+    \frametitle<presentation>{Exponential-Verteilung -- Beispiel}
 
     \begin{itemize}
         \item Beispiel: im Durschnitt wartet ein Kunde 20 Minuten in der Warteschleife einer Kundenhotline; was ist die Wahrscheinlichkeit, dass ich schon nach 5 Minuten drankomme?
@@ -1160,7 +1431,7 @@ f(x) = \lambda\,e^{-\lambda x} ~~~(x \ge 0)~~~~f(x) = 0 ~~~(x<0)
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}
-    \frametitle{Stetige Verteilungen: 1.\ Exponential-Verteilung}
+    \frametitle<presentation>{Exponential-Verteilung -- Beispiel}
 
 
     \begin{center}
@@ -1171,46 +1442,57 @@ f(x) = \lambda\,e^{-\lambda x} ~~~(x \ge 0)~~~~f(x) = 0 ~~~(x<0)
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}
-    \frametitle{Stetige Verteilungen: 2.\ Normal-Verteilung}
-
-
-    \begin{itemize}
-        \item Normal-Verteilung (oder Gauss-Verteilung)
-        \item Wahrscheinlichkeitsdichte:
-        $$
-        f(x) = \frac{1}{\sqrt{2\pi\sigma^2}}\,e^{-\frac{(x-\mu)^2}{\sigma^2}}
-        $$
-        \item Es gilt:
-        $$
-        E(X) = \mu ~~~~ Var(X) = \sigma^2
-        $$
-        \item Schreibweise: $X \sim \mathcal{N}(\mu;\sigma^2)$
-        \item Standardnormalverteilung: $X \sim \mathcal{N}(0;1)$ ~~$f(x) = \frac{1}{\sqrt{2\pi}}\,e^{-x^2}$
-    \end{itemize}
-
+  \frametitle{Normal-Verteilung}
+  \begin{itemize}
+  \item Normal-Verteilung (oder Gauss-Verteilung)
+  \item Parameter: Erwartungswert $\mu$, Varianz $\sigma^2$
+  \item Wahrscheinlichkeitsdichte:
+    \begin{gather*}
+      f(x) = \frac{1}{\sqrt{2\pi\sigma^2}}\,e^{-\frac{(x-\mu)^2}{\sigma^2}}
+    \end{gather*}
+  \item Es gilt:
+    \begin{gather*}
+      \Expect(X) = \mu \qquad \Var(X) = \sigma^2
+    \end{gather*}
+  \item Schreibweise: $X \sim \mathcal{N}(\mu;\sigma^2)$
+  \item Standardnormalverteilung: $X \sim \mathcal{N}(0;1)$ ~~$f(x) = \frac{1}{\sqrt{2\pi}}\,e^{-x^2}$
+  \end{itemize}
 \end{frame}
 
+\begin{frame}
+  \frametitle<presentation>{Normal-Verteilung -- Modellierung}
+  \begin{itemize}
+  \item Messwerte um einen \glqq{}korrekten\grqq{} Wert $\mu$
+    \begin{itemize}
+    \item Fehler werden seltener, je grö\ss{}er
+    \item 68\% Werte innerhalb $[\mu\pm\sigma]$
+    \item 95\% Werte innerhalb $[\mu\pm2\sigma]$
+    \item 99.78\% Werte innerhalb $[\mu\pm3\sigma]$
+    \end{itemize}
+  \item Oft verschiedene Fehlerquellen
+    \begin{itemize}
+    \item Messfehler des Geräts
+    \item Pipettierfehler
+    \item Temperatur
+    \item biologisches Rauschen
+    \end{itemize}
+  \item Mathematische Grundlage: Zentraler Grenzwertsatz
+  \end{itemize}
+\end{frame}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}
     \frametitle{Normal-Verteilung}
-
     \begin{center}
         \includegraphics[width=.9\textwidth]{fig/prob10.png}
     \end{center}
-
 \end{frame}
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\begin{frame}
-    \frametitle{Abschlussfragen}
 
-    \begin{enumerate}
-        \item Zeigen Sie, dass der Erwartungswert der Exponential-Verteilung $E(X) = 1/\lambda$ ist.
-        \item Zeigen Sie, dass bei der Binomial-Verteilung die Bedingung $\sum_k P(X=k)=1$ erfüllt ist! Benutzen Sie dazu, dass $(a+b)^n = \sum_{k=0}^n \binom{n}{k}a^kb^{n-k}$
-        \item Wie groß ist die Wahrscheinlichkeit, dass es unter 100 Personen mindestens eine gibt, die am 10. März Geburtstag hat?
-        \item Bestimmen Sie erwartete Anzahl $\lambda$ von Leuten, die in einer Gruppe von 100 am 10. März Geburtstag haben; Bestimmen Sie anhand der Poisson Verteilung $P_{\lambda}(X\ge 1)$ und vergleichen Sie mit der ersten Wahrscheinlichkeit.
-        
-    \end{enumerate}
-    
-\end{frame}
+\begin{Abschluss}
+  \item Zeigen Sie, dass der Erwartungswert der Exponential-Verteilung $\Expect(X) = 1/\lambda$ ist.
+  \item Wie groß ist die Wahrscheinlichkeit, dass es unter 100 Personen mindestens eine gibt, die am 10. März Geburtstag hat?
+  \item Bestimmen Sie erwartete Anzahl $\lambda$ von Leuten, die in einer Gruppe von 100 am 10. März Geburtstag haben; Bestimmen Sie anhand der Poisson Verteilung $P_{\lambda}(X\ge 1)$ und vergleichen Sie mit der ersten Wahrscheinlichkeit.
+  
+\end{Abschluss}
