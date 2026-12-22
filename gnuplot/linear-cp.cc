@@ -12,8 +12,8 @@ const double ymax = 2.;
 
 void f(double x, double y)
 {
-  const double u = -y+.3*x;
-  const double v = x+.3*y;
+  const double u = -y+.4*x;
+  const double v = x+.4*y;
   std::cout << x << '\t'
 	    << y << '\t'
 	    << (scale * u) << '\t'
